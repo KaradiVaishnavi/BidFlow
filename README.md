@@ -4,9 +4,15 @@
 
 Two bidders can submit the same offer before either sees the other's update. BidFlow uses an auction version number to decide which write succeeds, then broadcasts the committed price to everyone watching that auction.
 
-[UI walkthrough](docs/bidflow.mp4) · [Run locally](#run-locally) · [Try a live auction](#try-a-live-auction) · [Architecture](#architecture) · [API](#api)
+[Run locally](#run-locally) · [Try a live auction](#try-a-live-auction) · [Architecture](#architecture) · [API](#api)
 
-![BidFlow Explore showing the featured watch auction, current bid, countdown and product listings](docs/explore.png)
+## 🎬 Project Demo
+
+https://github.com/user-attachments/assets/205ff4c4-3cd2-46a6-99e8-89ca35fbe261
+
+[Watch the full demo (1 min 43 sec)](https://github.com/user-attachments/assets/205ff4c4-3cd2-46a6-99e8-89ca35fbe261)
+
+The seller walkthrough shows how to publish and manage a listing. **Skip to 0:52** to see Rohan and Priya bid on an iPhone in separate browser sessions. Both screens update as the price changes and show the winner when the auction closes.
 
 ## What you can do
 
@@ -25,8 +31,6 @@ Two bidders can submit the same offer before either sees the other's update. Bid
 ![Seller dashboard with live listing counts and completed auction results](docs/seller.png)
 
 </details>
-
-The short video and screenshots show the React interface with sample data. The two-browser walkthrough below uses the local API and SignalR.
 
 ## Architecture
 
@@ -48,15 +52,18 @@ flowchart TD
 3. A competing write against the same version produces a conflict. The losing transaction rolls back. An offer that reaches the API after the price has already changed may instead fail the minimum-bid check.
 4. The service checks the deadline again before committing. After commit it sends `BidPlaced` to the auction group. Clients refresh bid history and resync after reconnecting.
 
-**Example from local testing.** Two buyers offered ₹12,000 on the same listing. One request returned `201 Created` and the other returned `409 Conflict`.
+**Local concurrency test** — Two buyers offered ₹12,000 on the same listing. One request returned `201 Created` and the other returned `409 Conflict`.
 
 ### Auction rules
 
-- The seller cannot bid on their own listing. Editing and cancellation require ownership, an unexpired listing, no bids and the current version.
+- Sellers cannot bid on their own listings. Editing and cancellation require ownership, an unexpired listing, no bids and the current version.
 - An edit preserves the original start time. Changing the duration recalculates the deadline from that start.
 - Cancellation retains the record in My Auctions, removes it from Explore and disables bidding.
 - The API rejects late bids even while the closing worker is pending. The worker checks approximately every 10 seconds and records the highest bidder or a no-bids result.
-- The browser uses a JWT in an HttpOnly cookie. The API checks the request origin for browser writes. The signing key stays in local user secrets.
+
+### Authentication
+
+The browser stores the JWT in an HttpOnly cookie. The API checks the request origin for browser writes. The local setup keeps the signing key in .NET user secrets.
 
 ## Run locally
 
@@ -112,8 +119,9 @@ Open [BidFlow](http://localhost:5173). Use these exact localhost ports for the c
 1. Register a seller and create a five-minute listing with a ₹5,000 starting price and ₹100 increment.
 2. Open a private browser window, register a bidder and open the same listing. Leave the seller's details page visible.
 3. Bid ₹5,100. Check both windows for the new price and history without refreshing. The seller can no longer edit or cancel the listing.
-4. Let the timer expire. Bidding stops at the deadline. Wait for the worker to publish the winner.
-5. Create a separate listing without bids and cancel it. Check the Cancelled filter in My Auctions and verify that the listing has disappeared from Explore.
+4. To reproduce the two-bidder demo, open a different browser or a separate browser profile for the second bidder. Bid ₹5,200 and check the first bidder's outbid notification. Ordinary tabs in the same profile share the sign-in cookie.
+5. Let the timer expire. Bidding stops at the deadline. Wait for the worker to publish the winner.
+6. Create a separate listing without bids and cancel it. Check the Cancelled filter in My Auctions and verify that the listing has disappeared from Explore.
 
 ## API
 
