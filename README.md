@@ -10,7 +10,6 @@ Two bidders can submit the same offer before either sees the other's update. Bid
 
 https://github.com/user-attachments/assets/205ff4c4-3cd2-46a6-99e8-89ca35fbe261
 
-[Watch the full demo (1 min 43 sec)](https://github.com/user-attachments/assets/205ff4c4-3cd2-46a6-99e8-89ca35fbe261)
 
 The seller walkthrough shows how to publish and manage a listing. **Skip to 0:52** to see Rohan and Priya bid on an iPhone in separate browser sessions. Both screens update as the price changes and show the winner when the auction closes.
 
