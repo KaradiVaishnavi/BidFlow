@@ -1,0 +1,115 @@
+/* Loaded once from App.tsx. Keep the original page styles. */
+:root { --bf-ease: cubic-bezier(.22,1,.36,1); }
+@keyframes bf-rise {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes bf-slide {
+  from { opacity: 0; translate: -22px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes bf-photo {
+  from { clip-path: inset(0 0 100% 0); scale: 1.09; }
+  to { clip-path: inset(0); scale: 1; }
+}
+@keyframes bf-pop {
+  from { opacity: 0; scale: .72; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes bf-menu {
+  from { opacity: 0; translate: 0 -6px; scale: .96; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@supports (backdrop-filter: blur(14px)) and (background: color-mix(in srgb, black 88%, transparent)) {
+  .navbar.navbar {
+    background-color: color-mix(in srgb, var(--bg-secondary) 89%, transparent);
+    backdrop-filter: blur(14px) saturate(120%);
+  }
+}
+.create-preview-image { overflow: hidden; }
+.dashboard-stat-content h2 { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Create Auction */
+  .create-heading, .dashboard-header, .auth-brand, .auth-mobile-brand {
+    animation: bf-rise .42s var(--bf-ease) backwards;
+  }
+  .create-form > :is(.create-field,.create-section-title,.create-price-grid,.create-actions) {
+    animation: bf-rise .46s var(--bf-ease) .05s backwards;
+  }
+  .create-form > .create-field:nth-child(n+3) { animation-delay: .1s; }
+  .create-form > :is(.create-field,.create-price-grid,.create-section-title):nth-child(n+5) { animation-delay: .16s; }
+  .create-form > .create-actions { animation-delay: .21s; }
+  .create-preview-column { animation: bf-slide .58s var(--bf-ease) .09s backwards; }
+  .create-preview-image img { animation: bf-photo .58s var(--bf-ease) backwards; }
+  .create-summary { animation: bf-rise .46s var(--bf-ease) .22s backwards; }
+  .image-option img {
+    transition: scale .48s var(--bf-ease);
+    clip-path: inset(0);
+  }
+  .image-option.selected img { scale: 1.035; clip-path: inset(1.7%); }
+  .image-option.selected .image-check { animation: bf-pop .28s var(--bf-ease); }
+  .create-actions .btn-primary, .auth-form .auth-submit {
+    position: relative; overflow: hidden;
+  }
+  :is(.create-actions .btn-primary,.auth-form .auth-submit)::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg,transparent 32%,#fff5 50%,transparent 68%);
+    translate: -110% 0;
+  }
+  :is(.create-actions .btn-primary,.auth-form .auth-submit):is(:hover,:focus-visible):not(:disabled)::after {
+    translate: 110% 0; transition: translate .65s ease;
+  }
+  /* Seller dashboard */
+  .dashboard-stat-card { animation: bf-rise .48s var(--bf-ease) .05s backwards; }
+  .dashboard-stat-card:nth-child(2) { animation-delay: .11s; }
+  .dashboard-stat-card:nth-child(3) { animation-delay: .17s; }
+  .dashboard-stat-card:nth-child(4) { animation-delay: .23s; }
+  .dashboard-listings { animation: bf-rise .48s var(--bf-ease) .13s backwards; }
+  .auction-table tbody tr { animation: bf-rise .34s var(--bf-ease) .18s backwards; }
+  .auction-table tbody tr:nth-child(1) { animation-delay: 0s; }
+  .auction-table tbody tr:nth-child(2) { animation-delay: .045s; }
+  .auction-table tbody tr:nth-child(3) { animation-delay: .09s; }
+  .auction-table tbody tr:nth-child(4) { animation-delay: .135s; }
+  .dashboard-listings button[aria-pressed], .dashboard-listings button.active {
+    transition: color .2s, background-color .2s, border-color .2s;
+  }
+  .table-view-button svg, .dashboard-stat-icon svg, .auth-input > svg, .dropdown-item > svg {
+    transition: translate .28s var(--bf-ease), scale .28s var(--bf-ease), color .2s;
+  }
+  .table-view-button:hover svg { translate: 2px -2px; }
+  .dashboard-stat-card:hover .dashboard-stat-icon svg { scale: 1.12; }
+  /* Login and registration */
+  .auth-page .auth-background-image { animation: bf-photo 1.05s var(--bf-ease) backwards; }
+  .auth-page .auth-visual-content { animation: bf-rise .7s var(--bf-ease) .18s backwards; }
+  .auth-page .auth-form-container { animation: bf-slide .52s var(--bf-ease) backwards; }
+  .auth-input:focus-within > svg { scale: 1.1; }
+  .auth-form-container .auth-message { animation: bf-rise .28s var(--bf-ease); }
+  /* Navigation and theme surfaces */
+  .navbar .profile-dropdown, .navbar .navbar-links.menu-open {
+    transform-origin: top right; animation: bf-menu .24s var(--bf-ease);
+  }
+  .navbar .nav-link::after { transform-origin: left; transition: transform .32s var(--bf-ease); }
+  .navbar .nav-link:not(.active):hover::after { transform: scaleX(.5); }
+  .dropdown-item:hover > svg { translate: 3px 0; }
+  .theme-toggle svg { animation: bf-pop .28s var(--bf-ease); }
+  body, .auth-page, .auth-form-section, .create-form, .create-summary,
+  .create-preview-card, .dashboard-listings, .navbar .profile-dropdown {
+    transition: background-color .24s ease, color .2s ease, border-color .24s ease;
+  }
+  .my-auctions-page .dashboard-stat-card {
+    transition: transform .25s ease, border-color .25s ease, background-color .24s ease;
+  }
+  @media (max-width: 950px) {
+    .create-preview-column, .auth-page .auth-form-container { animation-name: bf-rise; }
+  }
+  :is(.create-form,.auth-page,.my-auctions-page) :focus-within { animation-delay: 0s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-page .auth-visual-content, .auth-page .auth-form-container,
+  .navbar .profile-dropdown, .navbar .navbar-links.menu-open,
+  .my-auctions-page .table-status.live .status-dot { animation: none; }
+  .navbar .navbar-logo:hover .navbar-logo-icon, .navbar .theme-toggle:hover,
+  .auth-page .auth-submit:hover:not(:disabled) svg, .create-form .image-option:hover,
+  .my-auctions-page .dashboard-stat-card:hover { transform: none; }
+  .navbar .nav-link::after, .navbar .profile-arrow { transition: none; }
+}

@@ -1,0 +1,487 @@
+/* =========================================
+   AUCTION CARD
+========================================= */
+
+.auction-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    background-color: var(--bg-card);
+
+    border: 1px solid var(--border-primary);
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-card);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.auction-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--gold-primary);
+
+    box-shadow: var(--shadow-gold);
+}
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.auction-card-image {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 1.6;
+
+    overflow: hidden;
+
+    background-color: var(--bg-secondary);
+}
+
+.auction-card-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+}
+
+.auction-card:hover .auction-card-image img {
+    transform: scale(1.07);
+}
+
+.auction-image-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    color: var(--text-muted);
+}
+
+/* =========================================
+   COUNTDOWN TIMER
+========================================= */
+
+.card-countdown {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 13px;
+
+    background-color: rgba(8, 8, 10, 0.8);
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 30px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.auction-status {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 13px;
+
+    border-radius: 30px;
+
+    backdrop-filter: blur(12px);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.auction-status.live {
+    color: #6ee7a0;
+
+    background-color: rgba(5, 46, 28, 0.85);
+
+    border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.auction-status.closed {
+    color: #ff9b9b;
+
+    background-color: rgba(65, 19, 19, 0.85);
+
+    border: 1px solid rgba(255, 112, 112, 0.3);
+}
+
+.auction-status.upcoming {
+    color: #fbd38d;
+
+    background-color: rgba(68, 45, 10, 0.85);
+
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background-color: currentColor;
+}
+
+.auction-status.live .status-dot {
+    animation: livePulse 1.8s infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5);
+    }
+
+    50% {
+        opacity: 0.7;
+        box-shadow: 0 0 0 5px rgba(74, 222, 128, 0);
+    }
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.auction-card-content {
+    padding: 20px 22px 22px;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.auction-card-title {
+    color: var(--text-primary);
+
+    font-size: 21px;
+    font-weight: 650;
+
+    letter-spacing: -0.5px;
+    line-height: 1.4;
+
+    margin-bottom: 18px;
+
+    overflow-wrap: anywhere;
+}
+
+.auction-card-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin-top: auto;
+}
+
+.auction-price-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.auction-price-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+}
+
+.auction-card-price {
+    color: var(--gold-primary);
+
+    font-size: 25px;
+    font-weight: 700;
+
+    letter-spacing: -0.5px;
+}
+
+.auction-card-arrow {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--border-primary);
+    border-radius: 50%;
+
+    color: var(--text-primary);
+
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.auction-card:hover .auction-card-arrow {
+    background-color: var(--gold-primary);
+    color: var(--text-button);
+
+    transform: rotate(8deg);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .auction-card-content {
+        padding: 17px;
+    }
+
+    .auction-card-title {
+        font-size: 19px;
+    }
+
+    .auction-card-price {
+        font-size: 23px;
+    }
+
+    .card-countdown,
+    .auction-status {
+        top: 12px;
+    }
+
+    .card-countdown {
+        left: 12px;
+    }
+
+    .auction-status {
+        right: 12px;
+    }
+}
+/* =========================================
+   CINEMATIC CARD ENTRANCE
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .auction-card.card-hidden:not(:focus) {
+        opacity: 0;
+        translate: 0 45px;
+    }
+
+    .auction-card.card-revealed {
+        animation-name: cardReveal;
+        animation-duration: 0.85s;
+        animation-timing-function:
+            cubic-bezier(0.22, 1, 0.36, 1);
+        animation-fill-mode: both;
+    }
+
+    @keyframes cardReveal {
+        from {
+            opacity: 0;
+            translate: 0 45px;
+        }
+
+        to {
+            opacity: 1;
+            translate: 0 0;
+        }
+    }
+
+    /* Product image reveal */
+
+    .auction-card.card-revealed .auction-card-image {
+        animation-delay: inherit;
+    }
+
+    .auction-card.card-revealed .auction-card-image img {
+        animation-name: productImageReveal;
+        animation-duration: 1.2s;
+        animation-delay: inherit;
+        animation-timing-function:
+            cubic-bezier(0.22, 1, 0.36, 1);
+        animation-fill-mode: both;
+    }
+
+    @keyframes productImageReveal {
+        from {
+            scale: 1.2;
+            clip-path: inset(100% 0 0 0);
+        }
+
+        to {
+            scale: 1;
+            clip-path: inset(0 0 0 0);
+        }
+    }
+
+    /* Product information reveal */
+
+    .auction-card.card-revealed .auction-card-content {
+        animation-name: cardContentReveal;
+        animation-duration: 1s;
+        animation-delay: inherit;
+        animation-timing-function:
+            cubic-bezier(0.22, 1, 0.36, 1);
+        animation-fill-mode: both;
+    }
+
+    @keyframes cardContentReveal {
+        0%, 20% {
+            opacity: 0;
+            translate: 0 20px;
+        }
+
+        100% {
+            opacity: 1;
+            translate: 0 0;
+        }
+    }
+}
+/* =========================================
+   PREMIUM INTERACTIVE CARD EFFECTS
+========================================= */
+
+.auction-card {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Cursor-following golden glow */
+
+.auction-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    background: radial-gradient(
+        280px circle at
+        var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(232, 190, 110, 0.16),
+        transparent 75%
+    );
+
+    opacity: 0;
+
+    pointer-events: none;
+    z-index: 2;
+
+    transition: opacity 0.4s ease;
+}
+
+/* Premium hover interactions */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .auction-card:hover::before {
+        opacity: 1;
+    }
+
+    .auction-card:hover {
+        transform: translateY(-9px);
+
+        border-color: var(--gold-primary);
+
+        box-shadow:
+            0 18px 45px rgba(0, 0, 0, 0.2),
+            0 0 30px rgba(218, 174, 88, 0.12);
+    }
+
+    /* Smooth product zoom */
+
+    .auction-card-image img {
+        transition:
+            transform 0.9s
+            cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .auction-card:hover .auction-card-image img {
+        transform: scale(1.1);
+    }
+
+    /* Animated arrow button */
+
+    .auction-card-arrow {
+        transition:
+            transform 0.45s
+            cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 0.3s ease,
+            color 0.3s ease,
+            box-shadow 0.3s ease;
+    }
+
+    .auction-card-arrow svg {
+        transition: transform 0.4s ease;
+    }
+
+    .auction-card:hover .auction-card-arrow {
+        transform: scale(1.12);
+
+        background-color: var(--gold-primary);
+        color: var(--text-button);
+
+        box-shadow:
+            0 0 20px rgba(232, 190, 110, 0.3);
+    }
+
+    .auction-card:hover .auction-card-arrow svg {
+        transform: translate(2px, -2px);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .auction-card,
+    .auction-card-image img,
+    .auction-card-arrow,
+    .auction-card-arrow svg {
+        transition: none;
+    }
+
+    .auction-card:hover,
+    .auction-card:hover .auction-card-image img,
+    .auction-card:hover .auction-card-arrow,
+    .auction-card:hover .auction-card-arrow svg {
+        transform: none;
+    }
+
+    .auction-card::before {
+        display: none;
+    }
+}

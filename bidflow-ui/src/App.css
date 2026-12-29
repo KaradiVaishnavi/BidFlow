@@ -1,0 +1,67 @@
+/* =========================================
+   GLOBAL PREMIUM INTERACTIONS
+========================================= */
+
+::selection {
+    background: rgba(232, 190, 110, 0.35);
+    color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    button:not(:disabled):active,
+    .btn-primary:active,
+    .featured-button:active {
+        scale: 0.97;
+    }
+
+    .featured-button {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    .featured-button::after {
+        content: "";
+
+        position: absolute;
+        top: -50%;
+        left: -70%;
+
+        width: 35%;
+        height: 200%;
+
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.45),
+            transparent
+        );
+
+        transform: skewX(-25deg);
+
+        pointer-events: none;
+
+        transition: left 0.75s ease;
+    }
+
+    .featured-button:hover::after {
+        left: 140%;
+    }
+
+    .featured-button svg {
+        transition: transform 0.35s ease;
+    }
+
+    .featured-button:hover svg {
+        transform: translate(3px, -3px);
+    }
+}
+
+/* Keyboard accessibility */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--gold-primary);
+    outline-offset: 4px;
+}

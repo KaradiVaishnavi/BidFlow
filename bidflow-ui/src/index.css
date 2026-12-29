@@ -1,0 +1,314 @@
+/* =========================================
+   BIDFLOW — GLOBAL DESIGN SYSTEM
+========================================= */
+
+/* Luxury Dark Theme */
+:root,
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Background */
+    --bg-primary: #0b0b0d;
+    --bg-secondary: #121214;
+    --bg-card: #19191c;
+    --bg-hover: #242427;
+    --bg-input: #141416;
+
+    /* Brand */
+    --gold-primary: #e8bd69;
+    --gold-secondary: #f5d58c;
+    --gold-muted: rgba(232, 189, 105, 0.12);
+
+    --gold-gradient: linear-gradient(
+        135deg,
+        #f5d58c,
+        #c99a45
+    );
+
+    /* Text */
+    --text-primary: #f8f8fa;
+    --text-secondary: #b0b0b8;
+    --text-muted: #96969f;
+    --text-button: #17120a;
+
+    /* Borders */
+    --border-primary: #2b2b30;
+    --border-hover: #e8bd69;
+
+    /* Status */
+    --success: #4ade80;
+    --danger: #ff7070;
+    --warning: #fbbf24;
+
+    /* Shadows */
+    --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.25);
+    --shadow-gold: 0 4px 20px rgba(232, 189, 105, 0.15);
+
+    /* Common */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --transition: 0.25s ease;
+}
+
+/* Modern Light Theme */
+[data-theme="light"] {
+    color-scheme: light;
+
+    --bg-primary: #f7f7f8;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-hover: #f0f0f2;
+    --bg-input: #ffffff;
+
+    --gold-primary: #926516;
+    --gold-secondary: #795011;
+    --gold-muted: rgba(184, 134, 45, 0.1);
+
+    --gold-gradient: linear-gradient(
+        135deg,
+        #966814,
+        #795011
+    );
+
+    --text-primary: #18181b;
+    --text-secondary: #52525b;
+    --text-muted: #696970;
+    --text-button: #ffffff;
+
+    --border-primary: #e4e4e7;
+    --border-hover: #b88936;
+
+    --success: #15803d;
+    --danger: #dc2626;
+    --warning: #a16207;
+
+    --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.06);
+    --shadow-gold: 0 4px 18px rgba(184, 134, 45, 0.15);
+}
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+
+    font-family:
+        "Inter",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    -webkit-font-smoothing: antialiased;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+#root {
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: inherit;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+ul {
+    list-style: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--gold-primary);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   REUSABLE STYLES
+========================================= */
+
+.container {
+    width: 92%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: var(--gold-gradient);
+    color: var(--text-button);
+
+    padding: 13px 24px;
+    border-radius: var(--radius-md);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-gold);
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 22px;
+
+    color: var(--gold-primary);
+    border: 1px solid var(--gold-primary);
+    border-radius: var(--radius-md);
+
+    font-weight: 600;
+
+    transition: background-color var(--transition);
+}
+
+.btn-outline:hover {
+    background-color: var(--gold-muted);
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+
+    transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.text-gold {
+    color: var(--gold-primary);
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-primary);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .container {
+        width: 94%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+/* =========================================
+   SESSION LOADING
+========================================= */
+
+.session-loading {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    background-color: var(--bg-primary);
+
+    color: var(--text-secondary);
+}
+
+.session-loading p {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.session-spinner {
+    width: 48px;
+    height: 48px;
+
+    border: 3px solid var(--border-primary);
+    border-top-color: var(--gold-primary);
+
+    border-radius: 50%;
+
+    animation: sessionSpin 0.8s linear infinite;
+}
+
+@keyframes sessionSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}

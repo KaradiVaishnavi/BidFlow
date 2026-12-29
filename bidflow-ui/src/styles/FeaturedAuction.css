@@ -1,0 +1,379 @@
+/* =========================================
+   FEATURED AUCTION BANNER
+========================================= */
+
+.featured-auction {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 420px;
+
+    margin-top: 28px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background: #080706;
+
+    border: 1px solid rgba(232, 189, 105, 0.2);
+    border-radius: 20px;
+
+    box-shadow: var(--shadow-card);
+}
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.featured-image {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 64%;
+    height: 100%;
+
+    z-index: -3;
+}
+
+.featured-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 48%;
+
+    transition: transform 0.8s ease;
+}
+
+.featured-auction:hover .featured-image img {
+    transform: scale(1.035);
+}
+
+/* =========================================
+   GRADIENT OVERLAY
+========================================= */
+
+.featured-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: -2;
+
+    background: linear-gradient(
+        90deg,
+        #080706 0%,
+        #080706 26%,
+        rgba(8, 7, 6, 0.95) 36%,
+        rgba(8, 7, 6, 0.65) 45%,
+        rgba(8, 7, 6, 0.15) 62%,
+        transparent 80%
+    );
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.featured-content {
+    position: relative;
+
+    padding: 50px 60px;
+
+    width: 65%;
+    max-width: 850px;
+
+    z-index: 1;
+
+    animation: featuredFadeIn 0.6s ease;
+}
+
+@keyframes featuredFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.featured-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #e8bd69;
+
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+}
+
+.featured-dot {
+    width: 8px;
+    height: 8px;
+
+    background-color: #e8bd69;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px rgba(232, 189, 105, 0.6);
+}
+
+.featured-title {
+    color: #ffffff;
+
+    font-size: clamp(36px, 3.6vw, 60px);
+    font-weight: 750;
+
+    letter-spacing: -1.8px;
+    line-height: 1.15;
+
+    margin-bottom: 32px;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PRICE AND COUNTDOWN
+========================================= */
+
+.featured-stats {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+
+    margin-bottom: 36px;
+}
+
+.featured-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stat-label {
+    color: #d4d4d8;
+
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.featured-price {
+    font-size: clamp(28px, 2.5vw, 42px);
+    font-weight: 750;
+
+    line-height: 1.2;
+
+    background: linear-gradient(
+        135deg,
+        #ffe5a1,
+        #d6a34e
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.featured-divider {
+    width: 1px;
+    height: 65px;
+
+    background: rgba(232, 189, 105, 0.38);
+}
+
+.featured-timer {
+    color: #ffffff;
+
+    font-size: clamp(28px, 2.5vw, 42px);
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+    line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+.featured-timer.expired {
+    color: #ff8080;
+}
+
+/* =========================================
+   VIEW AUCTION BUTTON
+========================================= */
+
+.featured-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 16px 30px;
+
+    background: linear-gradient(
+        135deg,
+        #f8dc96,
+        #c99a45
+    );
+
+    color: #161008;
+
+    border: 1px solid #f5d58c;
+    border-radius: 12px;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.featured-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 28px rgba(232, 189, 105, 0.3);
+}
+
+.featured-button svg {
+    transition: transform 0.25s ease;
+}
+
+.featured-button:hover svg {
+    transform: translate(3px, -3px);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .featured-auction {
+        min-height: 370px;
+    }
+
+    .featured-content {
+        width: 70%;
+        padding: 40px;
+    }
+
+    .featured-stats {
+        gap: 25px;
+    }
+
+    .featured-image {
+        width: 65%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .featured-auction {
+        min-height: 345px;
+        margin-top: 20px;
+    }
+
+    .featured-content {
+        padding: 30px;
+        width: 100%;
+    }
+
+    .featured-image {
+        width: 85%;
+        opacity: 0.8;
+    }
+
+    .featured-overlay {
+        background: linear-gradient(
+            90deg,
+            #080706 0%,
+            rgba(8, 7, 6, 0.85) 40%,
+            rgba(8, 7, 6, 0.3) 100%
+        );
+    }
+
+    .featured-title {
+        font-size: 34px;
+        margin-bottom: 24px;
+    }
+
+    .featured-label {
+        font-size: 12px;
+    }
+
+    .featured-stats {
+        gap: 22px;
+        margin-bottom: 26px;
+    }
+
+    .featured-price,
+    .featured-timer {
+        font-size: 28px;
+    }
+
+    .stat-label {
+        font-size: 14px;
+    }
+
+    .featured-button {
+        padding: 13px 22px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .featured-auction {
+        min-height: 390px;
+        align-items: flex-end;
+    }
+
+    .featured-content {
+        padding: 24px;
+    }
+
+    .featured-image {
+        width: 100%;
+        height: 80%;
+        top: 0;
+    }
+
+    .featured-overlay {
+        background: linear-gradient(
+            0deg,
+            #080706 10%,
+            rgba(8, 7, 6, 0.95) 35%,
+            rgba(8, 7, 6, 0.5) 70%,
+            rgba(8, 7, 6, 0.1) 100%
+        );
+    }
+
+    .featured-title {
+        font-size: 29px;
+        letter-spacing: -1px;
+    }
+
+    .featured-price,
+    .featured-timer {
+        font-size: 23px;
+    }
+
+    .featured-stats {
+        gap: 16px;
+    }
+
+    .featured-divider {
+        height: 48px;
+    }
+}

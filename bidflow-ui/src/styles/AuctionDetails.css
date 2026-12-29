@@ -1,0 +1,1288 @@
+/* =========================================
+   AUCTION DETAILS PAGE
+========================================= */
+
+.auction-details-page {
+    padding: 25px 0 70px;
+}
+
+.auction-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 24px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--text-secondary);
+
+    transition: color var(--transition);
+}
+
+.auction-back:hover {
+    color: var(--gold-primary);
+}
+
+.auction-details-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 1fr);
+
+    gap: 30px;
+
+    align-items: start;
+}
+
+.auction-left,
+.auction-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.details-image-container {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 1.35;
+
+    border-radius: 20px;
+    border: 1px solid var(--border-primary);
+
+    overflow: hidden;
+
+    background: var(--bg-card);
+
+    box-shadow: var(--shadow-card);
+}
+
+.details-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.7s ease;
+}
+
+.details-image-container:hover .details-image {
+    transform: scale(1.045);
+}
+
+.details-image-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    color: var(--text-muted);
+}
+
+/* =========================================
+   STATUS AND LOT NUMBER
+========================================= */
+
+.details-status {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 16px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    backdrop-filter: blur(15px);
+}
+
+.details-status.live {
+    background: rgba(5, 46, 28, 0.85);
+    color: #6ee7a0;
+
+    border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.details-status.live .status-dot {
+    animation: livePulse 1.8s infinite;
+}
+
+.details-status.closed {
+    background: rgba(65, 19, 19, 0.85);
+    color: #ff9b9b;
+
+    border: 1px solid rgba(255, 112, 112, 0.3);
+}
+
+.details-status.upcoming {
+    background: rgba(68, 45, 10, 0.85);
+    color: #fbd38d;
+}
+
+.auction-lot {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+
+    padding: 8px 14px;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    backdrop-filter: blur(10px);
+}
+
+/* =========================================
+   PRODUCT DESCRIPTION
+========================================= */
+
+.details-description,
+.auction-information {
+    padding: 26px;
+}
+
+.details-description h2,
+.auction-information h2,
+.bid-history-header h2 {
+    font-size: 20px;
+    font-weight: 650;
+
+    letter-spacing: -0.4px;
+}
+
+.details-description p {
+    margin-top: 14px;
+
+    color: var(--text-secondary);
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* =========================================
+   AUCTION INFORMATION
+========================================= */
+
+.auction-information h2 {
+    margin-bottom: 10px;
+}
+
+.information-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 17px 0;
+
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.information-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.information-row span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.information-row svg {
+    color: var(--gold-primary);
+    flex-shrink: 0;
+}
+
+.information-row strong {
+    font-size: 14px;
+    font-weight: 550;
+
+    text-align: right;
+
+    color: var(--text-primary);
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   BIDDING PANEL
+========================================= */
+
+.bidding-panel {
+    padding: 32px;
+}
+
+.bidding-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.bidding-category {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--gold-primary);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+.total-bids {
+    background-color: var(--gold-muted);
+
+    color: var(--gold-primary);
+
+    padding: 5px 12px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.details-product-title {
+    margin-top: 20px;
+
+    font-size: clamp(26px, 2.2vw, 36px);
+    font-weight: 700;
+
+    letter-spacing: -1px;
+    line-height: 1.25;
+
+    overflow-wrap: anywhere;
+}
+
+.details-seller {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 16px;
+
+    color: var(--text-muted);
+}
+
+.details-seller strong {
+    color: var(--text-primary);
+    font-weight: 550;
+}
+
+.seller-avatar,
+.bidder-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--gold-muted);
+
+    color: var(--gold-primary);
+
+    font-weight: 650;
+
+    flex-shrink: 0;
+}
+
+.seller-avatar {
+    width: 32px;
+    height: 32px;
+}
+
+/* =========================================
+   PRICE AND COUNTDOWN
+========================================= */
+
+.bid-price-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    margin: 26px 0;
+
+    padding: 24px 0;
+
+    border-top: 1px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.bid-price-block span,
+.bid-time-block span {
+    color: var(--text-muted);
+
+    font-size: 14px;
+}
+
+.bid-price-block h2,
+.bid-time-block h2 {
+    margin-top: 6px;
+
+    font-size: clamp(26px, 2.3vw, 38px);
+    font-weight: 700;
+
+    line-height: 1.25;
+    letter-spacing: -1px;
+}
+
+.bid-price-block h2 {
+    color: var(--gold-primary);
+}
+
+.bid-time-block h2 {
+    color: var(--text-primary);
+
+    font-variant-numeric: tabular-nums;
+}
+
+.bid-time-block .closed-text {
+    color: var(--danger);
+}
+
+/* =========================================
+   HIGHEST BIDDER
+========================================= */
+
+.highest-bidder {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 16px;
+
+    color: var(--gold-primary);
+
+    background-color: var(--gold-muted);
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.highest-bidder strong {
+    font-weight: 650;
+}
+
+/* =========================================
+   PLACE BID
+========================================= */
+
+.place-bid-section {
+    margin-top: 24px;
+}
+
+.bid-input-label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.bid-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    height: 60px;
+
+    padding: 0 18px;
+
+    border: 1px solid var(--border-primary);
+    border-radius: 12px;
+
+    background-color: var(--bg-input);
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.bid-input-wrapper:focus-within {
+    border-color: var(--gold-primary);
+
+    box-shadow: 0 0 0 3px var(--gold-muted);
+}
+
+.bid-input-wrapper span {
+    font-size: 23px;
+    font-weight: 600;
+
+    color: var(--gold-primary);
+}
+
+.bid-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    font-size: 22px;
+    font-weight: 600;
+
+    color: var(--text-primary);
+}
+
+.minimum-bid-text {
+    margin-top: 9px;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+}
+
+.minimum-bid-text strong {
+    color: var(--gold-primary);
+}
+
+.quick-bid-buttons {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.quick-bid-buttons button {
+    padding: 11px 5px;
+
+    background-color: var(--gold-muted);
+    color: var(--gold-primary);
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.quick-bid-buttons button:hover {
+    border-color: var(--gold-primary);
+
+    transform: translateY(-2px);
+}
+
+.place-bid-button {
+    width: 100%;
+
+    margin-top: 22px;
+
+    padding: 17px;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.bid-login-note {
+    margin-top: 14px;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    color: var(--text-muted);
+}
+
+/* =========================================
+   WINNER ANNOUNCEMENT
+========================================= */
+
+.winner-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 30px 20px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        var(--gold-muted),
+        transparent
+    );
+
+    border: 1px solid var(--gold-primary);
+    border-radius: 15px;
+}
+
+.winner-trophy {
+    width: 68px;
+    height: 68px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--gold-gradient);
+
+    border-radius: 50%;
+
+    color: var(--text-button);
+
+    box-shadow: var(--shadow-gold);
+}
+
+.winner-panel > span {
+    margin-top: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: var(--gold-primary);
+}
+
+.winner-panel h2 {
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.winner-panel p {
+    color: var(--text-secondary);
+}
+
+/* =========================================
+   BID HISTORY
+========================================= */
+
+.bid-history-panel {
+    padding: 26px;
+}
+
+.bid-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+}
+
+.bid-history-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bid-history-header svg {
+    color: var(--gold-primary);
+}
+
+.bid-history-list {
+    max-height: 360px;
+
+    overflow-y: auto;
+}
+
+.bid-history-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 17px 0;
+
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.bid-history-row:last-child {
+    border-bottom: none;
+}
+
+.bidder-avatar {
+    width: 42px;
+    height: 42px;
+
+    font-size: 15px;
+}
+
+.bidder-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.bidder-details h4 {
+    font-size: 15px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.bidder-details span {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.bid-history-amount {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    gap: 3px;
+}
+
+.bid-history-amount strong {
+    font-size: 17px;
+    font-weight: 650;
+
+    color: var(--text-primary);
+}
+
+.bid-history-amount span {
+    font-size: 11px;
+    font-weight: 600;
+
+    color: var(--success);
+}
+
+.empty-bid-history {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 35px 0;
+
+    color: var(--text-muted);
+}
+
+.empty-bid-history p {
+    color: var(--text-primary);
+
+    font-size: 16px;
+    font-weight: 550;
+}
+
+.empty-bid-history span {
+    font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .auction-details-layout {
+        gap: 20px;
+    }
+
+    .bidding-panel {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 850px) {
+
+    .auction-details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .auction-left,
+    .auction-right {
+        display: contents;
+    }
+
+    .details-image-container {
+        order: 1;
+    }
+
+    .bidding-panel {
+        order: 2;
+    }
+
+    .bid-history-panel {
+        order: 3;
+    }
+
+    .details-description {
+        order: 4;
+    }
+
+    .auction-information {
+        order: 5;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .auction-details-page {
+        padding-top: 18px;
+    }
+
+    .bidding-panel,
+    .bid-history-panel,
+    .details-description,
+    .auction-information {
+        padding: 18px;
+    }
+
+    .details-product-title {
+        font-size: 25px;
+    }
+
+    .bid-price-container {
+        gap: 14px;
+    }
+
+    .bid-price-block h2,
+    .bid-time-block h2 {
+        font-size: 25px;
+    }
+
+    .quick-bid-buttons {
+        gap: 8px;
+    }
+
+    .quick-bid-buttons button {
+        font-size: 12px;
+    }
+
+    .information-row {
+        flex-wrap: wrap;
+    }
+}
+/* =========================================
+   GUEST BIDDING SECTION
+========================================= */
+
+.guest-bid-section {
+    margin-top: 24px;
+    padding: 28px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    text-align: center;
+
+    border: 1px solid var(--border-primary);
+    border-radius: 14px;
+
+    background-color: var(--bg-secondary);
+}
+
+.guest-bid-section > svg {
+    color: var(--gold-primary);
+}
+
+.guest-bid-section h3 {
+    font-size: 19px;
+    font-weight: 650;
+}
+
+.guest-bid-section p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.guest-bid-section .btn-primary {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* =========================================
+   SELLER NOTICE
+========================================= */
+
+.seller-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    margin-top: 24px;
+    padding: 20px;
+
+    background-color: var(--gold-muted);
+
+    border: 1px solid var(--border-primary);
+    border-radius: 12px;
+}
+
+.seller-notice svg {
+    color: var(--gold-primary);
+
+    flex-shrink: 0;
+}
+
+.seller-notice h4 {
+    color: var(--gold-primary);
+
+    font-size: 16px;
+    font-weight: 600;
+
+    margin-bottom: 6px;
+}
+
+.seller-notice p {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   BID FEEDBACK
+========================================= */
+
+.bid-feedback {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 17px;
+    margin-top: 20px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    animation: bidFeedbackFade 0.3s ease;
+}
+
+.bid-feedback svg {
+    flex-shrink: 0;
+}
+
+.bid-success {
+    background-color: rgba(34, 197, 94, 0.08);
+
+    border: 1px solid rgba(34, 197, 94, 0.25);
+
+    color: var(--success);
+}
+
+.bid-error {
+    background-color: rgba(239, 68, 68, 0.08);
+
+    border: 1px solid rgba(239, 68, 68, 0.25);
+
+    color: var(--danger);
+}
+
+@keyframes bidFeedbackFade {
+
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* =========================================
+   CONNECTION STATUS
+========================================= */
+
+.auction-page-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 24px;
+}
+
+.auction-page-topbar .auction-back {
+    margin-bottom: 0;
+}
+
+.connection-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 15px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.connection-status.connected {
+    color: var(--success);
+
+    background-color: rgba(34, 197, 94, 0.08);
+
+    border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.connection-status.disconnected {
+    color: var(--warning);
+
+    background-color: rgba(245, 158, 11, 0.08);
+
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+/* =========================================
+   REAL-TIME NOTIFICATIONS
+========================================= */
+
+.live-notification {
+    position: fixed;
+
+    top: 95px;
+    right: 30px;
+
+    z-index: 2000;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: min(400px, calc(100% - 40px));
+
+    padding: 18px 20px;
+
+    background-color: var(--bg-card);
+
+    border: 1px solid var(--border-primary);
+    border-radius: 14px;
+
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+
+    animation: notificationSlide 0.35s ease;
+}
+
+.live-notification > svg {
+    flex-shrink: 0;
+}
+
+.live-notification span {
+    flex: 1;
+
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.6;
+
+    color: var(--text-primary);
+}
+
+.live-notification button {
+    color: var(--text-muted);
+
+    font-size: 22px;
+
+    flex-shrink: 0;
+}
+
+.live-notification button:hover {
+    color: var(--text-primary);
+}
+
+/* Success */
+
+.live-notification.success {
+    border-left: 4px solid var(--success);
+}
+
+.live-notification.success > svg {
+    color: var(--success);
+}
+
+/* Warning */
+
+.live-notification.warning {
+    border-left: 4px solid var(--warning);
+}
+
+.live-notification.warning > svg {
+    color: var(--warning);
+}
+
+/* Information */
+
+.live-notification.info {
+    border-left: 4px solid var(--gold-primary);
+}
+
+.live-notification.info > svg {
+    color: var(--gold-primary);
+}
+
+@keyframes notificationSlide {
+
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .live-notification {
+        top: 80px;
+        right: 15px;
+
+        width: calc(100% - 30px);
+
+        padding: 15px;
+    }
+
+    .connection-status {
+        font-size: 11px;
+        padding: 7px 10px;
+    }
+
+    .auction-page-topbar .auction-back {
+        font-size: 12px;
+    }
+}
+/* =========================================
+   CINEMATIC AUCTION DETAILS ENTRANCE
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Bidding panel */
+
+    .auction-right > :first-child:not(.marketplace-state) {
+        animation: biddingPanelEntrance
+            0.85s
+            cubic-bezier(0.22, 1, 0.36, 1)
+            0.2s
+            backwards;
+    }
+
+    @keyframes biddingPanelEntrance {
+        from {
+            opacity: 0;
+            translate: 45px 0;
+        }
+
+        to {
+            opacity: 1;
+            translate: 0 0;
+        }
+    }
+
+    /* Product description */
+
+    .auction-left .details-description {
+        animation: detailsFadeUp
+            0.75s
+            cubic-bezier(0.22, 1, 0.36, 1)
+            0.35s
+            backwards;
+    }
+
+    /* Auction information */
+
+    .auction-left > :nth-child(3) {
+        animation: detailsFadeUp
+            0.75s
+            cubic-bezier(0.22, 1, 0.36, 1)
+            0.45s
+            backwards;
+    }
+
+    /* Bid history */
+
+    .auction-right > :nth-child(2) {
+        animation: detailsFadeUp
+            0.8s
+            cubic-bezier(0.22, 1, 0.36, 1)
+            0.55s
+            backwards;
+    }
+
+    @keyframes detailsFadeUp {
+        from {
+            opacity: 0;
+            translate: 0 32px;
+        }
+
+        to {
+            opacity: 1;
+            translate: 0 0;
+        }
+    }
+
+    /* Mobile entrance */
+
+    @media (max-width: 768px) {
+
+        .auction-right > :first-child:not(.marketplace-state) {
+            animation-name: detailsFadeUp;
+        }
+    }
+}
+/* =========================================
+   REAL-TIME BIDDING ANIMATIONS
+========================================= */
+
+.leading-bidder {
+    border: 1px solid rgba(232, 190, 110, 0.45);
+
+    background: linear-gradient(
+        110deg,
+        rgba(232, 190, 110, 0.18),
+        rgba(232, 190, 110, 0.05)
+    );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Incoming bid */
+
+    .bid-history-row.new-bid-entry {
+        animation:
+            incomingBid 0.55s
+                cubic-bezier(0.22, 1, 0.36, 1),
+            incomingBidGlow 1.8s ease;
+    }
+
+    @keyframes incomingBid {
+        from {
+            opacity: 0;
+            transform: translateY(-18px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes incomingBidGlow {
+        0%, 30% {
+            background-color:
+                rgba(74, 222, 128, 0.14);
+        }
+
+        100% {
+            background-color: transparent;
+        }
+    }
+
+    /* Leading bidder */
+
+    .leading-bidder {
+        animation: leadingGlow 1.6s ease;
+    }
+
+    @keyframes leadingGlow {
+        0%, 100% {
+            box-shadow: none;
+        }
+
+        50% {
+            box-shadow:
+                0 0 25px rgba(232, 190, 110, 0.3);
+        }
+    }
+
+    /* Winner announcement */
+
+    .winner-panel {
+        animation: winnerReveal 0.8s
+            cubic-bezier(0.22, 1, 0.36, 1)
+            backwards;
+    }
+
+    @keyframes winnerReveal {
+        from {
+            opacity: 0;
+            transform: scale(0.92);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .winner-trophy {
+        animation: trophyReveal 0.9s
+            cubic-bezier(0.34, 1.56, 0.64, 1)
+            0.25s backwards;
+    }
+
+    @keyframes trophyReveal {
+        from {
+            opacity: 0;
+            transform: scale(0.4) rotate(-20deg);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1) rotate(0);
+        }
+    }
+}

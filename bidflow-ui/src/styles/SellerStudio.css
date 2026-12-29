@@ -1,0 +1,64 @@
+/* Additional motion and live feedback for the two seller pages. */
+:is(.create-auction-page,.my-auctions-page) {
+  --studio-ease: cubic-bezier(.2,.85,.25,1);
+  background: radial-gradient(ellipse 65% 280px at 82% 0%,color-mix(in srgb,var(--gold-primary) 9%,transparent),transparent);
+}
+.studio-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.studio-progress { margin:-6px 0 26px; font-size:13px }
+.studio-progress > div:first-child { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:10px }
+.studio-progress span,.studio-mix { color:var(--text-secondary); font-size:12px }
+.studio-progress b { margin-left:auto; color:var(--gold-primary); font-variant-numeric:tabular-nums }
+.studio-progress [role=progressbar],.studio-track { height:4px; border-radius:10px; background:var(--border-primary); overflow:hidden }
+.studio-progress i,.studio-track i { display:block; background:var(--gold-gradient); height:100%; border-radius:inherit }
+.studio-check { color:var(--success); margin-left:auto }
+.create-field:focus-within :is(label,.character-count) { color:var(--gold-primary) }
+.create-field:has(#title,#description) { position:relative }
+.create-field:has(#title,#description)::after {
+  content:""; position:absolute; pointer-events:none; bottom:6px; left:0;
+  width:calc(100% - 95px); height:2px; background:var(--gold-gradient);
+  transform-origin:left; scale:0 1;
+}
+.create-field:has(#title,#description):focus-within::after { scale:1 }
+.create-form .character-count { align-self:flex-end; line-height:14px; font-variant-numeric:tabular-nums }
+.studio-live,.studio-eyebrow { color:var(--gold-primary); text-transform:uppercase; letter-spacing:2px; font-size:11px; font-weight:700 }
+.studio-live { margin-left:auto; border-radius:20px; background:var(--gold-muted); padding:6px 12px }
+.studio-eyebrow { margin:0 0 9px }
+.studio-eyebrow::before { content:""; display:inline-block; width:26px; height:1px; background:currentColor; margin:0 10px 4px 0 }
+.create-layout:has(#title:focus,#description:focus) .create-preview-card { border-color:var(--gold-primary); box-shadow:var(--shadow-gold) }
+.preview-content .studio-title { margin-bottom:8px; line-height:1.25 }
+.studio-description { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--text-secondary); font-size:14px; line-height:1.55; max-height:6.2em; overflow:auto; margin-bottom:18px; padding-right:5px }
+.create-layout:has(#title:focus) .studio-title,
+.create-layout:has(#description:focus) .studio-description { color:var(--text-primary) }
+.create-layout:has(#title:focus) .studio-title::after,
+.create-layout:has(#description:focus) .studio-description::after {
+  content:""; display:inline-block; height:1em; width:2px; vertical-align:-.1em; background:var(--gold-primary); margin-left:3px;
+}
+.studio-mix { margin:9px 0 22px }
+.studio-clock { display:block; margin-top:5px; font-size:12px; color:var(--gold-primary); font-variant-numeric:tabular-nums }
+.my-auctions-page .dashboard-stat-card { position:relative; overflow:hidden }
+.dashboard-stat-card::after { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at top right,var(--gold-muted),transparent 65%); opacity:.45 }
+.dashboard-stat-card:hover::after { opacity:1 }
+.dashboard-listings .auction-filters .filter-button { position:relative; isolation:isolate }
+.dashboard-listings .auction-filters .filter-button.active { background:transparent; color:var(--text-button); border-color:transparent }
+.studio-pill { position:absolute; inset:-1px; border-radius:inherit; background:var(--gold-gradient); pointer-events:none }
+.studio-filter-text { position:relative }
+.studio-sold td:first-child { box-shadow:inset 2px 0 var(--gold-primary) }
+.studio-sold .table-winner { width:fit-content; padding:5px 9px; background:var(--gold-muted); border-radius:7px }
+@keyframes studio-letter {
+  from { color:var(--gold-primary); opacity:.42; text-shadow:0 0 10px var(--gold-muted) }
+  to { color:inherit; opacity:1; text-shadow:none }
+}
+@keyframes studio-check-in { from { scale:.5; rotate:-22deg; opacity:0 } }
+@keyframes studio-image-in { from { clip-path:inset(0 100% 0 0); scale:1.07 } to { clip-path:inset(0); scale:1 } }
+@media (prefers-reduced-motion:no-preference) {
+  .studio-progress i,.studio-track i { transition:width .45s var(--studio-ease) }
+  .studio-ink { animation:studio-letter .32s ease-out }
+  .studio-check { animation:studio-check-in .28s var(--studio-ease) }
+  .create-field::after,.table-product img { transition:scale .38s var(--studio-ease) }
+  .create-field label,.character-count,.create-preview-card,.dashboard-stat-card::after {
+    transition:color .22s, border-color .25s, box-shadow .25s, opacity .3s;
+  }
+  .create-preview-column .create-preview-image { overflow:hidden }
+  .create-preview-column .create-preview-image img { animation:studio-image-in .55s var(--studio-ease) }
+  .table-product:is(:hover,:focus-visible) img { scale:1.13 }
+}
