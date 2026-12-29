@@ -52,6 +52,24 @@ public class AuctionsController : ControllerBase
         });
     }
 
+    [Authorize]
+    [HttpPut("{id:int}")]
+    public Task<IActionResult> Edit(int id, [FromQuery] int version, CreateAuctionDto request)
+        => ChangeListing(id, version, request);
+
+    [Authorize]
+    [HttpPost("{id:int}/cancel")]
+    public Task<IActionResult> Cancel(int id, [FromQuery] int version)
+        => ChangeListing(id, version, null);
+
+    private async Task<IActionResult> ChangeListing(int id, int version, CreateAuctionDto? changes)
+    {
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var seller))
+            return Unauthorized();
+        var result = await _auctionService.ChangeListingAsync(id, seller, version, changes);
+        return StatusCode(result.Code, new { id, message = result.Message });
+    }
+
     [HttpGet]
 public async Task<IActionResult> GetAllAuctions()
 {
@@ -62,6 +80,7 @@ public async Task<IActionResult> GetAllAuctions()
     var result = auctions.Select(a => new
     {
         a.Id,
+        a.Version,
         a.Title,
         a.Description,
         a.ImageUrl,
@@ -109,6 +128,11 @@ public async Task<IActionResult> GetAuctionById(int id)
         auction.EndTime,
         auction.SellerId,
 
+        auction.Version,
+        auction.CancelledAt,
+        CanManage = auction.CancelledAt == null && auction.FinalizedAt == null
+            && auction.EndTime > currentTime && !await _auctionService.HasBidsAsync(id)
+            && User.FindFirstValue(ClaimTypes.NameIdentifier) == auction.SellerId.ToString(),
         SellerName = auction.Seller.Name,
         auction.WinnerId,
         WinnerName = auction.Winner?.Name,
@@ -117,13 +141,13 @@ public async Task<IActionResult> GetAuctionById(int id)
         WinningAmount = auction.WinnerId.HasValue
         ? auction.CurrentPrice
         : (int?)null,
-       MinimumNextBid = currentTime >= auction.StartTime
+       MinimumNextBid = auction.CancelledAt == null && currentTime >= auction.StartTime
                  && currentTime < auction.EndTime
                  && auction.FinalizedAt == null
     ? (long)auction.CurrentPrice + auction.MinimumIncrement
     : (long?)null,
 
-        Status = auction.EndTime <= currentTime
+        Status = auction.CancelledAt.HasValue ? "Cancelled" : auction.EndTime <= currentTime
             ? "Closed"
             : auction.StartTime > currentTime
                 ? "Upcoming"
@@ -146,12 +170,14 @@ public async Task<IActionResult> GetMyAuctions()
 
     var auctions = await _auctionService
         .GetMyAuctionsAsync(sellerId);
+    var withBids = await _auctionService.GetBidListingIdsAsync(sellerId);
 
     var currentTime = DateTime.UtcNow;
 
     var result = auctions.Select(a => new
     {
         a.Id,
+        a.Version,
         a.Title,
         a.Description,
         a.ImageUrl,
@@ -171,8 +197,10 @@ public async Task<IActionResult> GetMyAuctions()
             : (int?)null,
 
         a.FinalizedAt,
-
-        Status = a.EndTime <= currentTime
+        a.CancelledAt,
+        CanManage = !a.CancelledAt.HasValue && !a.FinalizedAt.HasValue
+            && a.EndTime > currentTime && !withBids.Contains(a.Id),
+        Status = a.CancelledAt.HasValue ? "Cancelled" : a.EndTime <= currentTime
             ? "Closed"
             : a.StartTime > currentTime
                 ? "Upcoming"

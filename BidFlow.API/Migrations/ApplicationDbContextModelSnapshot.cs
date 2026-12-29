@@ -23,6 +23,9 @@ namespace BidFlow.API.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime?>("CancelledAt")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("CurrentPrice")
                         .HasColumnType("INTEGER");
 

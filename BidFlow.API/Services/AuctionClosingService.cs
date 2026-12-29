@@ -63,7 +63,7 @@ public class AuctionClosingService : BackgroundService
         // Fetch expired auctions awaiting finalization
         var expiredAuctions = await context.Auctions
             .Where(a => a.EndTime <= currentTime
-                     && a.FinalizedAt == null)
+                     && a.CancelledAt == null && a.FinalizedAt == null)
             .ToListAsync(cancellationToken);
 
         foreach (var auction in expiredAuctions)

@@ -74,6 +74,11 @@ function App() {
                         />
 
                         <Route
+                            path="/auctions/:id/edit"
+                            element={<CreateAuction />}
+                        />
+
+                        <Route
                             path="/my-auctions"
                             element={<MyAuctions />}
                         />

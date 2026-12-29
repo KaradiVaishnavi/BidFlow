@@ -28,6 +28,7 @@ public class Auction
 
     [ConcurrencyCheck]
     public int Version { get; set; } = 1;
+    public DateTime? CancelledAt { get; set; }
     public int? WinnerId { get; set; }
 
 public User? Winner { get; set; }

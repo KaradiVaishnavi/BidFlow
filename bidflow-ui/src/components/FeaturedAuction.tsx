@@ -27,7 +27,7 @@ function FeaturedAuction({
         isExpired || auction.status === "Closed";
 
     const featuredImage =
-        auction.id === 1
+        getAuctionImage(auction.id, auction.imageUrl) === "/images/watch-banner.png"
             ? watchBanner
             : getAuctionImage(auction.id, auction.imageUrl);
 

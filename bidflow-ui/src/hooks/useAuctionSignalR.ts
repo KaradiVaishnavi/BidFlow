@@ -26,22 +26,27 @@ interface AuctionClosedEvent {
     version: number;
 }
 
+type ListingChange = { auctionId: number; version: number; cancelledAt: string | null };
+
 interface AuctionSignalRProps {
     auctionId: number;
     onBidPlaced: (data: BidPlacedEvent) => void;
     onAuctionClosed: (data: AuctionClosedEvent) => void;
+    onListingChanged: (event: ListingChange) => void;
     onConnected: () => void;
 }
 
 export function useAuctionSignalR({
     auctionId,
     onBidPlaced,
+    onListingChanged,
     onAuctionClosed,
     onConnected
 }: AuctionSignalRProps) {
 
     const [isConnected, setIsConnected] = useState(false);
 
+    const listingHandler = useRef(onListingChanged);
     const bidHandler = useRef(onBidPlaced);
     const closedHandler = useRef(onAuctionClosed);
     const connectedHandler = useRef(onConnected);
@@ -49,11 +54,12 @@ export function useAuctionSignalR({
     // Keep event handlers updated
     useEffect(() => {
 
+        listingHandler.current = onListingChanged;
         bidHandler.current = onBidPlaced;
         closedHandler.current = onAuctionClosed;
         connectedHandler.current = onConnected;
 
-    }, [onBidPlaced, onAuctionClosed, onConnected]);
+    }, [onBidPlaced, onAuctionClosed, onConnected, onListingChanged]);
 
     useEffect(() => {
 
@@ -71,6 +77,10 @@ export function useAuctionSignalR({
             .withAutomaticReconnect([0, 2000, 5000, 10000])
             .configureLogging(LogLevel.Warning)
             .build();
+
+        connection.on("ListingChanged", (event: ListingChange) => {
+            if (!disposed && event.auctionId === auctionId) listingHandler.current(event);
+        });
 
         // Subscribe to new bid events
         connection.on(
@@ -215,6 +225,7 @@ export function useAuctionSignalR({
 
             window.clearTimeout(retryTimer);
 
+            connection.off("ListingChanged");
             connection.off("BidPlaced");
             connection.off("AuctionClosed");
 

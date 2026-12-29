@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import axios from "axios";
+import { useEffect, useState, useRef } from "react";
 import StatCounter from "../components/StatCounter";
 import {
     Link,
@@ -17,13 +18,13 @@ import {
     LoaderCircle,
     ImageOff,
     PackageOpen,
-    RefreshCw,
+    RefreshCw, Pencil, Ban,
     X
 } from "lucide-react";
 
 import { useAuth } from "../hooks/useAuth";
 
-import { getMyAuctions } from "../services/auctionService";
+import { cancelListing, getMyAuctions } from "../services/auctionService";
 
 import { getAuctionImage } from "../utils/auctionImages";
 
@@ -37,6 +38,7 @@ import type { Auction } from "../types/Auction";
 import { motion, useReducedMotion } from "motion/react";
 import { useCountdown } from "../hooks/useCountdown";
 import "../styles/MyAuctions.css";
+import "../styles/ManageListings.css";
 import "../styles/SellerStudio.css";
 
 function TimeLeft({ endTime }: { endTime: string }) {
@@ -46,13 +48,14 @@ function TimeLeft({ endTime }: { endTime: string }) {
     </small>;
 }
 
-type AuctionFilter = "All" | "Live" | "Upcoming" | "Closed";
+type AuctionFilter = "All" | "Live" | "Upcoming" | "Closed" | "Cancelled";
 
 const filters: AuctionFilter[] = [
     "All",
     "Live",
     "Upcoming",
-    "Closed"
+    "Closed",
+    "Cancelled"
 ];
 
 function MyAuctions() {
@@ -74,6 +77,32 @@ function MyAuctions() {
         useState<AuctionFilter>("All");
 
     const [refreshKey, setRefreshKey] = useState(0);
+
+    const [selected, setSelected] = useState<Auction | null>(null);
+    const [pending, setPending] = useState(false);
+    const [message, setMessage] = useState("");
+    const dialog = useRef<HTMLDialogElement>(null);
+
+    useEffect(() => {
+        if (selected) dialog.current?.showModal();
+    }, [selected]);
+
+    async function confirmCancellation() {
+        if (!selected || pending) return;
+        setPending(true);
+        try {
+            await cancelListing(selected);
+            setMessage(selected.title + " was cancelled.");
+        } catch (err) {
+            setMessage(axios.isAxiosError(err) && err.response?.data?.message
+                ? err.response.data.message : "Could not confirm cancellation. Check your listings.");
+        } finally {
+            setPending(false);
+            dialog.current?.close();
+            setSelected(null);
+            setRefreshKey(n => n + 1);
+        }
+    }
 
     // Fetch seller's auctions
     useEffect(() => {
@@ -170,6 +199,7 @@ function MyAuctions() {
         0
     );
 
+    const cancelledCount = auctions.filter(a => a.status === "Cancelled").length;
     const statistics = [
         {
             title: "Total Auctions",
@@ -241,6 +271,25 @@ function MyAuctions() {
 
             </div>
 
+            <dialog ref={dialog} className="seller-dialog" aria-labelledby="cancel-title"
+                onCancel={e => { if (pending) e.preventDefault(); }}
+                onClose={() => setSelected(null)}>
+                <Ban size={26} />
+                <h2 id="cancel-title">Cancel auction?</h2>
+                <p><strong>{selected?.title}</strong> will leave Explore and stop accepting bids.
+                    It will stay in My Auctions. This cannot be undone.</p>
+                <div>
+                    <button className="btn-outline" disabled={pending}
+                        onClick={() => dialog.current?.close()}>Keep listing</button>
+                    <button className="seller-confirm" disabled={pending} onClick={confirmCancellation}>
+                        {pending ? "Cancelling…" : "Cancel auction"}
+                    </button>
+                </div>
+            </dialog>
+            {message && <div className="seller-note" role="status">{message}
+                <button aria-label="Dismiss" onClick={() => setMessage("")}><X size={18}/></button>
+            </div>}
+
             {/* Error Message */}
 
             {error && (
@@ -300,7 +349,7 @@ function MyAuctions() {
                 <div className="studio-track" aria-hidden="true">
                     <i style={{ width: (totalAuctions ? 100 * liveAuctions / totalAuctions : 0) + "%" }} />
                 </div>
-                <div className="studio-mix">{liveAuctions} live · {closedAuctions} closed · {totalAuctions - liveAuctions - closedAuctions} upcoming</div>
+                <div className="studio-mix">{liveAuctions} live · {closedAuctions} closed · {totalAuctions - liveAuctions - closedAuctions - cancelledCount} upcoming · {cancelledCount} cancelled</div>
 
                 {/* Table Header */}
 
@@ -559,7 +608,8 @@ function MyAuctions() {
 
                                             <td>
 
-                                                <Link
+                                                <div className="seller-actions">
+                                                    <Link
                                                     to={`/auctions/${auction.id}`}
                                                     className="table-view-button"
                                                     aria-label={`View ${auction.title}`}
@@ -567,6 +617,21 @@ function MyAuctions() {
                                                     <ArrowUpRight size={20} />
 
                                                 </Link>
+                                                    {auction.canManage && (
+                                                        <>
+                                                            <Link className="table-view-button" title="Edit auction"
+                                                                aria-label={"Edit " + auction.title}
+                                                                to={`/auctions/${auction.id}/edit`}>
+                                                                <Pencil size={17} />
+                                                            </Link>
+                                                            <button className="table-view-button cancel-listing"
+                                                                aria-label={"Cancel " + auction.title} title="Cancel auction"
+                                                                onClick={() => setSelected(auction)}>
+                                                                <Ban size={17} />
+                                                            </button>
+                                                        </>
+                                                    )}
+                                                </div>
 
                                             </td>
 

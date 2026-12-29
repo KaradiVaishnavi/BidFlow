@@ -22,6 +22,8 @@ interface MarketplaceClosedEvent {
     version: number;
 }
 
+type ListingChange = { auctionId: number; version: number; cancelledAt: string | null };
+
 interface MarketplaceSignalRProps {
     auctionIds: number[];
 
@@ -31,16 +33,19 @@ interface MarketplaceSignalRProps {
         data: MarketplaceClosedEvent
     ) => void;
 
+    onListingChanged: (event: ListingChange) => void;
     onConnected: () => void;
 }
 
 export function useMarketplaceSignalR({
     auctionIds,
     onBidPlaced,
+    onListingChanged,
     onAuctionClosed,
     onConnected
 }: MarketplaceSignalRProps) {
 
+    const listingHandler = useRef(onListingChanged);
     const bidHandler = useRef(onBidPlaced);
 
     const closedHandler = useRef(onAuctionClosed);
@@ -54,13 +59,14 @@ export function useMarketplaceSignalR({
 
     useEffect(() => {
 
+        listingHandler.current = onListingChanged;
         bidHandler.current = onBidPlaced;
 
         closedHandler.current = onAuctionClosed;
 
         connectedHandler.current = onConnected;
 
-    }, [onBidPlaced, onAuctionClosed, onConnected]);
+    }, [onBidPlaced, onAuctionClosed, onConnected, onListingChanged]);
 
     useEffect(() => {
 
@@ -77,6 +83,10 @@ export function useMarketplaceSignalR({
             .withAutomaticReconnect([0, 2000, 5000, 10000])
             .configureLogging(LogLevel.Warning)
             .build();
+
+        connection.on("ListingChanged", (event: ListingChange) => {
+            if (!disposed && ids.includes(event.auctionId)) listingHandler.current(event);
+        });
 
         // Subscribe to bid updates
         connection.on(
@@ -190,6 +200,7 @@ export function useMarketplaceSignalR({
 
             window.clearTimeout(retryTimer);
 
+            connection.off("ListingChanged");
             connection.off("BidPlaced");
 
             connection.off("AuctionClosed");

@@ -75,3 +75,10 @@ export const getMyAuctions = async (): Promise<Auction[]> => {
 
     return response.data;
 };
+export async function editListing(auction: Auction, changes: CreateAuctionRequest) {
+    await api.put('/auctions/' + auction.id, changes, { params: { version: auction.version } });
+}
+
+export async function cancelListing(auction: Auction) {
+    await api.post('/auctions/' + auction.id + '/cancel', null, { params: { version: auction.version } });
+}

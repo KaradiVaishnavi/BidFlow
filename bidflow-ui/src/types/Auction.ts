@@ -15,7 +15,10 @@ export interface Auction {
     winningAmount?: number | null;
     minimumNextBid?: number | null;
     finalizedAt?: string | null;
-    status: "Live" | "Closed" | "Upcoming";
+    status: "Live" | "Closed" | "Upcoming" | "Cancelled";
+    version: number;
+    canManage?: boolean;
+    cancelledAt?: string | null;
 }
 
 export interface CreateAuctionRequest {

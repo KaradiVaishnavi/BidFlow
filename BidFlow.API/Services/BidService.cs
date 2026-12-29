@@ -47,6 +47,11 @@ public class BidService
 
         var currentTime = DateTime.UtcNow;
 
+        if (auction.CancelledAt.HasValue)
+            return (BidStatus.AuctionClosed, "The seller cancelled this auction.", null);
+        if (auction.FinalizedAt.HasValue)
+            return (BidStatus.AuctionClosed, "Auction has already ended.", null);
+
         // Step 2: Check auction start time
         if (currentTime < auction.StartTime)
         {
@@ -125,7 +130,7 @@ catch (DbUpdateConcurrencyException)
 
     return (
         BidStatus.ConcurrencyConflict,
-        "Another bid was placed. Refresh and try again.",
+        "The listing or bid changed. Refresh and review it before bidding.",
         null
     );
 }

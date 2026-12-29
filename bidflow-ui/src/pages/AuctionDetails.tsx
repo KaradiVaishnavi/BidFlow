@@ -127,7 +127,7 @@ useEffect(() => {
     );
 
     // Fetch latest auction information
-const refreshAuctionData = async () => {
+const refreshAuctionData = async (resetAmount = false) => {
 
     const requestId = ++refreshSequence.current;
 
@@ -152,7 +152,7 @@ const refreshAuctionData = async () => {
                 auctionData.currentPrice +
                 auctionData.minimumIncrement;
 
-            return !previousAmount ||
+            return resetAmount || !previousAmount ||
                 Number(previousAmount) < minimum
                 ? String(minimum)
                 : previousAmount;
@@ -245,6 +245,20 @@ const { isConnected } = useAuctionSignalR({
 
     auctionId,
 
+    onListingChanged: event => {
+        if (event.version <= latestVersion.current) return;
+        latestVersion.current = event.version;
+        setBidSuccess("");
+        setBidError("");
+        if (event.cancelledAt) {
+            refreshSequence.current++;
+            setAuction(a => a ? { ...a, version: event.version, status: "Cancelled",
+                cancelledAt: event.cancelledAt, minimumNextBid: null } : a);
+        } else {
+            showNotification("The seller updated this auction. Review the new terms.", "info");
+        }
+        void refreshAuctionData(true);
+    },
     // New bid received
     onBidPlaced: (data) => {
 
@@ -409,6 +423,7 @@ useEffect(() => {
     if (
         !auction ||
         auction.id !== auctionId ||
+        auction.cancelledAt ||
         !isExpired ||
         auction.finalizedAt
     ) {
@@ -540,6 +555,17 @@ if (loading) {
 
             </div>
         );
+    }
+
+    if (auction.status === "Cancelled" || auction.cancelledAt) {
+        return <div className="marketplace-state" role="status">
+            <AlertCircle size={38} />
+            <h2>Auction cancelled</h2>
+            <p>The seller cancelled “{auction.title}”. Bidding is unavailable.</p>
+            <Link className="btn-primary" to={auction.sellerId === user?.userId ? "/my-auctions" : "/"}>
+                {auction.sellerId === user?.userId ? "My Auctions" : "Back to Auctions"}
+            </Link>
+        </div>;
     }
 
     const image = getAuctionImage(

@@ -63,6 +63,12 @@ modelBuilder.Entity<Bid>()
             DateTimeKind.Utc
         )
     );
+        modelBuilder.Entity<Auction>()
+            .Property(a => a.CancelledAt)
+            .HasConversion(value => value, value => value.HasValue
+                ? DateTime.SpecifyKind(value.Value, DateTimeKind.Utc)
+                : (DateTime?)null);
+
         // Unique email constraint
         modelBuilder.Entity<User>()
             .HasIndex(u => u.Email)

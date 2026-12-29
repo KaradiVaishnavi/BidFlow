@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useMarketplaceSignalR } from "../hooks/useMarketplaceSignalR";
 import {
     Search,
@@ -51,6 +51,7 @@ function Home() {
 
     const [currentTime, setCurrentTime] = useState(Date.now);
 
+    const syncId = useRef(0);
     // Fetch all auctions
     useEffect(() => {
 
@@ -124,14 +125,38 @@ function Home() {
     }));
     // Subscribe to live auctions
 const liveAuctionIds = updatedAuctions
-    .filter((auction) => auction.status === "Live")
+    .filter((auction) => auction.status === "Live" || auction.status === "Upcoming")
     .map((auction) => auction.id);
+
+async function resync() {
+    const seq = ++syncId.current;
+    try {
+        const fresh = await getAllAuctions();
+        if (seq !== syncId.current) return;
+        setAuctions(previous => {
+            const existing = new Map(previous.map(a => [a.id, a]));
+            return fresh.map(item => {
+                const before = existing.get(item.id);
+                return before && before.version > item.version ? before : item;
+            });
+        });
+    } catch {
+        setError("Unable to refresh auctions.");
+    }
+}
 
 // Homepage real-time updates
 useMarketplaceSignalR({
 
     auctionIds: liveAuctionIds,
 
+    onListingChanged: event => {
+        if (event.cancelledAt) {
+            syncId.current++;
+            setAuctions(list => list.filter(a => a.id !== event.auctionId));
+        }
+        void resync();
+    },
     // Update price immediately
     onBidPlaced: (data) => {
 
@@ -144,7 +169,7 @@ useMarketplaceSignalR({
                 if (
                     auction.id !== data.auctionId ||
                     auction.status === "Closed" ||
-                    data.currentPrice <= auction.currentPrice
+                    data.version <= auction.version
                 ) {
                     return auction;
                 }
@@ -152,6 +177,7 @@ useMarketplaceSignalR({
                 return {
                     ...auction,
 
+                    version: data.version,
                     currentPrice: data.currentPrice,
 
                     minimumNextBid: data.minimumNextBid
@@ -173,6 +199,7 @@ useMarketplaceSignalR({
                     ? {
                         ...auction,
 
+                        version: data.version,
                         status: "Closed",
 
                         winnerId: data.winnerId,
@@ -195,47 +222,7 @@ useMarketplaceSignalR({
     },
 
     // Recover missed updates after connection
-    onConnected: async () => {
-
-        try {
-
-            const latestAuctions = await getAllAuctions();
-
-            setAuctions((previousAuctions) => {
-
-                return previousAuctions.map((auction) => {
-
-                    const latest = latestAuctions.find(
-                        (item) => item.id === auction.id
-                    );
-
-                    if (!latest) return auction;
-
-                    return {
-                        ...auction,
-
-                        ...latest,
-
-                        currentPrice: Math.max(
-                            auction.currentPrice,
-                            latest.currentPrice
-                        ),
-
-                        status: auction.status === "Closed"
-                            ? "Closed"
-                            : latest.status
-                    };
-                });
-            });
-
-        } catch (error) {
-
-            console.error(
-                "Unable to refresh marketplace:",
-                error
-            );
-        }
-    }
+    onConnected: resync
 });
 
   const featuredAuction = updatedAuctions.find(

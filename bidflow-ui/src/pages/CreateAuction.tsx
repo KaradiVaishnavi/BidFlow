@@ -7,12 +7,13 @@ import {
 
 import {
     motion,
-    AnimatePresence,
+
     useReducedMotion
 } from "motion/react";
 import {
     Link,
     Navigate,
+    useParams,
     useNavigate
 } from "react-router-dom";
 
@@ -35,11 +36,12 @@ import axios from "axios";
 
 import { useAuth } from "../hooks/useAuth";
 
-import { createAuction } from "../services/auctionService";
+import type { Auction } from "../types/Auction";
+import { createAuction, getAuctionById, editListing } from "../services/auctionService";
 
-import { productImages } from "../utils/auctionImages";
+import { getAuctionImage, productImages } from "../utils/auctionImages";
 
-import { formatPrice } from "../utils/formatters";
+import { formatDateTime, parseUtcDate, formatPrice } from "../utils/formatters";
 
 import StatCounter from "../components/StatCounter";
 import "../styles/CreateAuction.css";
@@ -80,33 +82,68 @@ const durationOptions = [
 ];
 
 function CreateAuction() {
+    const { id } = useParams();
+    return id === undefined ? <ListingForm /> : <EditListing key={id} id={Number(id)} />;
+}
+
+function EditListing({ id }: { id: number }) {
+    const { isAuthenticated, user } = useAuth();
+    const [listing, setListing] = useState<Auction | null>(null);
+    const [failed, setFailed] = useState(false);
+    useEffect(() => {
+        if (!isAuthenticated) return;
+        let active = true;
+        getAuctionById(id).then(data => {
+            if (active) setListing(data);
+        }).catch(() => { if (active) setFailed(true); });
+        return () => { active = false; };
+    }, [id, isAuthenticated]);
+
+    if (!isAuthenticated) return <Navigate to="/login" state={{ from: "/my-auctions" }} replace />;
+    if (failed || (listing && (!listing.canManage || listing.sellerId !== user?.userId))) {
+        return <div className="marketplace-state">
+            <h3>{failed ? "Could not load this listing." : "This listing is no longer editable."}</h3>
+            <Link to="/my-auctions" className="btn-primary">My Auctions</Link>
+        </div>;
+    }
+    if (!listing) return <div className="marketplace-state">Loading listing…</div>;
+    return <ListingForm original={listing} />;
+}
+
+function ListingForm({ original }: { original?: Auction }) {
+    const initialImage = original ? getAuctionImage(original.id, original.imageUrl) ?? "" : "";
+    const initialDuration = original ? Math.round(
+        (parseUtcDate(original.endTime).getTime() - parseUtcDate(original.startTime).getTime()) / 60000
+    ) : 1440;
+    const options = durationOptions.some(d => d.value === initialDuration)
+        ? durationOptions : [{value: initialDuration, label: initialDuration + " minutes"}, ...durationOptions];
 
     const navigate = useNavigate();
 
     const { isAuthenticated, user } = useAuth();
 
-    const [title, setTitle] = useState("");
+    const [title, setTitle] = useState(original?.title ?? "");
 
-    const [description, setDescription] = useState("");
+    const [description, setDescription] = useState(original?.description ?? "");
     const descriptionPreview = useRef<HTMLDivElement>(null);
     useEffect(() => {
         const el = descriptionPreview.current;
         if (el) el.scrollTop = el.scrollHeight;
     }, [description]);
 
-    const [selectedImage, setSelectedImage] = useState("");
+    const [selectedImage, setSelectedImage] = useState(initialImage);
 
-    const [startingPrice, setStartingPrice] = useState("");
+    const [startingPrice, setStartingPrice] = useState(original?.startingPrice.toString() ?? "");
 
     const [minimumIncrement, setMinimumIncrement] =
-        useState("");
+        useState(original?.minimumIncrement.toString() ?? "");
 
-    const [duration, setDuration] = useState(1440);
+    const [duration, setDuration] = useState(initialDuration);
 
     const [loading, setLoading] = useState(false);
 
     const [error, setError] = useState("");
-    const [imagePage, setImagePage] = useState(0);
+    const [imagePage, setImagePage] = useState(() => Math.max(0, Math.floor(productImages.findIndex(p => p.image === initialImage) / 3)));
 
 
 
@@ -152,7 +189,7 @@ const changePage = (newPage: number) => {
     const done = Object.values(complete).filter(Boolean).length;
     const progress = done * 20;
 
-    const selectedDuration = durationOptions.find(
+    const selectedDuration = options.find(
         (option) => option.value === duration
     );
 
@@ -204,7 +241,7 @@ const changePage = (newPage: number) => {
 
             setLoading(true);
 
-            const response = await createAuction({
+            const payload = {
                 title: title.trim(),
                 description: description.trim(),
 
@@ -218,7 +255,13 @@ const changePage = (newPage: number) => {
                 minimumIncrement: increment,
 
                 durationInMinutes: duration
-            });
+            };
+            if (original) {
+                await editListing(original, payload);
+                navigate("/my-auctions", { replace: true });
+                return;
+            }
+            const response = await createAuction(payload);
 
             // Redirect to newly created auction
             navigate(`/auctions/${response.id}`);
@@ -244,7 +287,7 @@ const changePage = (newPage: number) => {
                 } else {
 
                     setError(
-                        "Unable to create auction. Please try again."
+                        "Unable to save auction. Please try again."
                     );
                 }
 
@@ -264,11 +307,11 @@ const changePage = (newPage: number) => {
 
             {/* Back Navigation */}
 
-            <Link to="/" className="auction-back">
+            <Link to={original ? "/my-auctions" : "/"} className="auction-back">
 
                 <ArrowLeft size={19} />
 
-                Back to Auctions
+                {original ? "My Auctions" : "Back to Auctions"}
 
             </Link>
 
@@ -276,16 +319,16 @@ const changePage = (newPage: number) => {
 
             <div className="create-heading">
 
-                <h1>Create Auction</h1>
+                <h1>{original ? "Edit Auction" : "Create Auction"}</h1>
 
                 <p>
-                    List your product and start receiving bids.
+                    {original ? "Changes are allowed until the first bid or the auction deadline." : "List your product and start receiving bids."}
                 </p>
 
             </div>
 
             <div className="studio-progress">
-                <div><strong>{done === 5 ? "Ready to publish" : "Listing progress"}</strong>
+                <div><strong>{done === 5 ? (original ? "Ready to save" : "Ready to publish") : "Listing progress"}</strong>
                     <span>{done} of 5 details complete</span><b>{progress}%</b>
                 </div>
                 <div role="progressbar" aria-label="Listing progress" aria-valuenow={progress}
@@ -616,7 +659,7 @@ const changePage = (newPage: number) => {
                             }
                         >
 
-                            {durationOptions.map((option) => (
+                            {options.map((option) => (
 
                                 <option
                                     key={option.value}
@@ -630,7 +673,9 @@ const changePage = (newPage: number) => {
                         </select>
 
                         <small>
-                            Your auction starts immediately after publishing.
+                            {original ? "Total duration from " + formatDateTime(original.startTime)
+                                + ". Ends " + formatDateTime(new Date(parseUtcDate(original.startTime).getTime() + duration * 60000).toISOString())
+                                : "Your auction starts immediately after publishing."}
                         </small>
 
                     </div>
@@ -657,7 +702,7 @@ const changePage = (newPage: number) => {
                     <div className="create-actions">
 
                         <Link
-                            to="/"
+                            to={original ? "/my-auctions" : "/"}
                             className="btn-outline"
                         >
                             Cancel
@@ -677,7 +722,7 @@ const changePage = (newPage: number) => {
                                         className="loading-spinner"
                                     />
 
-                                    Creating Auction...
+                                    {original ? "Saving…" : "Creating Auction…"}
                                 </>
 
                             ) : (
@@ -685,7 +730,7 @@ const changePage = (newPage: number) => {
                                 <>
                                     <Gavel size={20} />
 
-                                    Publish Auction
+                                    {original ? "Save Changes" : "Publish Auction"}
 
                                     <ArrowRight size={20} />
                                 </>

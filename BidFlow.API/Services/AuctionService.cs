@@ -1,17 +1,26 @@
 using BidFlow.API.Data;
 using BidFlow.API.DTOs;
 using BidFlow.API.Models;
+using BidFlow.API.Hubs;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 
 namespace BidFlow.API.Services;
 
-public class AuctionService
+public partial class AuctionService
 {
     private readonly ApplicationDbContext _context;
+    private readonly IHubContext<AuctionHub> _hub;
+    private readonly ILogger<AuctionService> _logger;
 
-    public AuctionService(ApplicationDbContext context)
+    public AuctionService(
+        ApplicationDbContext context,
+        IHubContext<AuctionHub> hub,
+        ILogger<AuctionService> logger)
     {
         _context = context;
+        _hub = hub;
+        _logger = logger;
     }
 
     public async Task<Auction> CreateAuctionAsync(
@@ -50,6 +59,7 @@ public class AuctionService
 {
     return await _context.Auctions
         .AsNoTracking()
+        .Where(a => a.CancelledAt == null)
         .OrderByDescending(a => a.StartTime)
         .ToListAsync();
 }
